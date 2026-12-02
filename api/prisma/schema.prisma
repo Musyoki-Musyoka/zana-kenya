@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Condition {
+  NEW
+  GOOD
+  FAIR
+  WORN
+}
+
+enum ListingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum RentalStatus {
+  REQUESTED
+  APPROVED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  RETURNED
+  CANCELLED
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  password  String
+  phone     String?
+  county    String?
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  listings  Equipment[]     @relation("OwnerListings")
+  shortlist ShortlistItem[]
+  rentals   RentalRequest[]
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+
+  equipment Equipment[]
+}
+
+model Equipment {
+  id             Int           @id @default(autoincrement())
+  title          String
+  description    String?
+  imageUrl       String?
+
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  ownerId Int
+  owner   User @relation("OwnerListings", fields: [ownerId], references: [id])
+
+  county         String
+  ratePerDay     Int
+  condition      Condition     @default(GOOD)
+  totalUnits     Int           @default(1)
+  availableUnits Int           @default(1)
+  status         ListingStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  rentals RentalRequest[]
+  slots   CollectionSlot[]
+  savedBy ShortlistItem[]
+
+  @@index([categoryId])
+  @@index([status])
+  @@index([county])
+}
+
+model ShortlistItem {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  equipmentId Int
+  equipment Equipment @relation(fields: [equipmentId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([userId, equipmentId])
+  @@index([userId])
+}
+
+model RentalRequest {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  user          User     @relation(fields: [userId], references: [id])
+  equipmentId   Int
+  equipment     Equipment @relation(fields: [equipmentId], references: [id])
+
+  equipmentName String
+  ratePerDay    Int
+  units         Int      @default(1)
+
+  startDate  DateTime
+  endDate    DateTime
+  dueDate    DateTime
+  returnDate DateTime?
+  totalCost  Int
+  fineAmount Int      @default(0)
+
+  status RentalStatus @default(REQUESTED)
+
+  deliveryName  String?
+  deliveryPhone String?
+  deliveryNotes String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  slot CollectionSlot?
+
+  @@index([userId])
+  @@index([equipmentId])
+  @@index([status])
+}
+
+model CollectionSlot {
+  id          Int      @id @default(autoincrement())
+  rentalId    Int      @unique
+  rental      RentalRequest @relation(fields: [rentalId], references: [id])
+  equipmentId Int
+  equipment   Equipment @relation(fields: [equipmentId], references: [id])
+
+  date      DateTime
+  startTime String @db.VarChar(5)
+  endTime   String @db.VarChar(5)
+
+  @@index([equipmentId, date])
+}
