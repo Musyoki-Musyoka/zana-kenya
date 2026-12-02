@@ -100,3 +100,18 @@ identical API.
 `prisma init` writes a 15-line template using a different generator. It migrated "successfully"
 but created no tables. **Fix:** replace the whole file with ours, and verify with
 `grep -c '^model ' prisma/schema.prisma` — it must print 7.
+
+### 6. Build artefacts committed by accident
+A `git add .` from the repository root committed `api/tsconfig.build.tsbuildinfo`, a TypeScript
+incremental-build cache. It then blocked a teammate's `git pull` with
+`error: The following untracked working tree files would be overwritten by merge`.
+**Fix:** `git rm --cached api/tsconfig.build.tsbuildinfo`, add `*.tsbuildinfo` to `.gitignore`,
+and add files by path from then on instead of `git add .`.
+
+### 7. Merging was blocked by our own branch protection
+The `main` ruleset required one approving review, but at that point the repository had only one
+contributor — so no pull request could ever be approved and nothing could be merged. This is a
+chicken-and-egg problem in a brand new repository.
+**Fix:** added **Repository admin** to the ruleset's bypass list (Settings → Rulesets → protect
+main -> Bypass list). The review requirement still applies to everyone else, which is the point of
+having it.
