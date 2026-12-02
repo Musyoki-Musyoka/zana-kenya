@@ -1,50 +1,77 @@
 # Contributions
 
-One entry per team member. Each person should add their own entry describing what **they**
-personally built, with links to their merged pull requests.
+<!-- ============================================================
+     ⛔ DO NOT SUBMIT THIS FILE WHILE ANY "TODO:" LINE REMAINS.
+     Run:  bash check-submission.sh
+     ============================================================ -->
 
-> **Still to fill in:** replace the placeholder lines below with your actual work before
-> submission. Be specific. "Helped with the frontend" is worth nothing; "built the catalog page
-> with debounced search and pagination, PR #12" is worth everything.
+Grading reads this as an **individual** log, alongside a private peer evaluation.
+Be specific: name the files, the endpoints, the pages, and link the PRs.
+
+> "Helped with the frontend" scores nothing.
+> "Built the catalog page with debounced search — `client/src/pages/Catalog.jsx`, PR #12" scores everything.
 
 ---
 
 ## Anthony Musyoka — Team Lead, Backend Lead
 
-**Built:** the Prisma schema (7 models), the JWT authentication module with role guards, the
-categories and equipment modules including search/filter/pagination, the reviews module with its
-five validation rules, the seed data, the deployment setup, and the demo script.
+**Built**
+
+- Prisma schema: 7 models and 4 enums
+- Authentication: register, login, JWT strategy, RolesGuard — `api/src/auth/**`
+- Categories and equipment modules with search, filters and pagination — `api/src/categories/**`, `api/src/equipment/**`
+- Reviews module with five validation rules — `api/src/reviews/**`
+- Rentals module: server-computed total, status transitions, late fees
+- Seed data: 6 categories, 3 users
+- Project docs: `README.md`, `CONTRIBUTING.md`, `DEPLOYMENT.md`
+- Deployment and the recorded demo
 
 **Pull requests:** _add links_
 
 ---
 
-## Member 2 — Frontend Lead
+## TODO: MEMBER_2_NAME — Frontend Lead
 
-**Built:** _describe the pages and components you built — catalog, detail, rental form, my rentals._
+**Built**
 
-**Pull requests:** _add links_
+- TODO: name every page and component you built, with file paths
 
----
+**Pull requests**
 
-## Member 3 — Calendar and Admin UI
-
-**Built:** _describe the availability calendar and the admin screens._
-
-**Pull requests:** _add links_
+- TODO: link your merged PRs
 
 ---
 
-## Member 4 — Data and Assets
+## TODO: MEMBER_3_NAME — Calendar and Admin UI
 
-**Built:** _describe the seed data set, the equipment images and the screenshots._
+**Built**
 
-**Pull requests:** _add links_
+- TODO: describe the availability calendar and admin screens, with file paths
+
+**Pull requests**
+
+- TODO: link your merged PRs
 
 ---
 
-## Member 5 — QA and Deployment
+## TODO: MEMBER_4_NAME — Data and Assets
 
-**Built:** _describe the deployment and the test suite._
+**Built**
 
-**Pull requests:** _add links_
+- TODO: describe the seed data, images and screenshots, with file paths
+
+**Pull requests**
+
+- TODO: link your merged PRs
+
+---
+
+## TODO: MEMBER_5_NAME — QA and Deployment
+
+**Built**
+
+- TODO: describe the deployment config and the tests you wrote, with file paths
+
+**Pull requests**
+
+- TODO: link your merged PRs
