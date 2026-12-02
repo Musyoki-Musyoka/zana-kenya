@@ -48,6 +48,7 @@ model User {
   listings  Equipment[]     @relation("OwnerListings")
   shortlist ShortlistItem[]
   rentals   RentalRequest[]
+  reviews   Review[]
 }
 
 model Category {
@@ -60,10 +61,10 @@ model Category {
 }
 
 model Equipment {
-  id             Int           @id @default(autoincrement())
-  title          String
-  description    String?
-  imageUrl       String?
+  id          Int     @id @default(autoincrement())
+  title       String
+  description String?
+  imageUrl    String?
 
   categoryId Int
   category   Category @relation(fields: [categoryId], references: [id])
@@ -84,6 +85,7 @@ model Equipment {
   rentals RentalRequest[]
   slots   CollectionSlot[]
   savedBy ShortlistItem[]
+  reviews Review[]
 
   @@index([categoryId])
   @@index([status])
@@ -91,34 +93,34 @@ model Equipment {
 }
 
 model ShortlistItem {
-  id        Int      @id @default(autoincrement())
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id])
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id])
   equipmentId Int
-  equipment Equipment @relation(fields: [equipmentId], references: [id])
-  createdAt DateTime @default(now())
+  equipment   Equipment @relation(fields: [equipmentId], references: [id])
+  createdAt   DateTime  @default(now())
 
   @@unique([userId, equipmentId])
   @@index([userId])
 }
 
 model RentalRequest {
-  id            Int      @id @default(autoincrement())
-  userId        Int
-  user          User     @relation(fields: [userId], references: [id])
-  equipmentId   Int
-  equipment     Equipment @relation(fields: [equipmentId], references: [id])
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id])
+  equipmentId Int
+  equipment   Equipment @relation(fields: [equipmentId], references: [id])
 
   equipmentName String
   ratePerDay    Int
-  units         Int      @default(1)
+  units         Int @default(1)
 
   startDate  DateTime
   endDate    DateTime
   dueDate    DateTime
   returnDate DateTime?
   totalCost  Int
-  fineAmount Int      @default(0)
+  fineAmount Int       @default(0)
 
   status RentalStatus @default(REQUESTED)
 
@@ -129,7 +131,8 @@ model RentalRequest {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  slot CollectionSlot?
+  slot   CollectionSlot?
+  review Review?
 
   @@index([userId])
   @@index([equipmentId])
@@ -137,15 +140,32 @@ model RentalRequest {
 }
 
 model CollectionSlot {
-  id          Int      @id @default(autoincrement())
-  rentalId    Int      @unique
+  id          Int           @id @default(autoincrement())
+  rentalId    Int           @unique
   rental      RentalRequest @relation(fields: [rentalId], references: [id])
   equipmentId Int
-  equipment   Equipment @relation(fields: [equipmentId], references: [id])
+  equipment   Equipment     @relation(fields: [equipmentId], references: [id])
 
   date      DateTime
   startTime String @db.VarChar(5)
   endTime   String @db.VarChar(5)
 
   @@index([equipmentId, date])
+}
+
+model Review {
+  id          Int           @id @default(autoincrement())
+  rentalId    Int           @unique
+  rental      RentalRequest @relation(fields: [rentalId], references: [id])
+  equipmentId Int
+  equipment   Equipment     @relation(fields: [equipmentId], references: [id])
+  authorId    Int
+  author      User          @relation(fields: [authorId], references: [id])
+
+  rating  Int
+  comment String?
+
+  createdAt DateTime @default(now())
+
+  @@index([equipmentId])
 }
