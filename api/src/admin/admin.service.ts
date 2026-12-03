@@ -23,7 +23,10 @@ export class AdminService {
   }
 
   /** Approve or reject a listing. */
-  async setListingStatus(id: number, status: 'PENDING' | 'APPROVED' | 'REJECTED') {
+  async setListingStatus(
+    id: number,
+    status: 'PENDING' | 'APPROVED' | 'REJECTED',
+  ) {
     const listing = await this.prisma.equipment.findUnique({ where: { id } });
     if (!listing) throw new NotFoundException('Listing not found');
 
@@ -42,8 +45,10 @@ export class AdminService {
     const listing = await this.prisma.equipment.findUnique({ where: { id } });
     if (!listing) throw new NotFoundException('Listing not found');
 
-    // availableUnits must never exceed totalUnits
-    if (dto.totalUnits !== undefined && dto.totalUnits < listing.availableUnits) {
+    if (
+      dto.totalUnits !== undefined &&
+      dto.totalUnits < listing.availableUnits
+    ) {
       throw new BadRequestException(
         `Cannot set totalUnits below the ${listing.availableUnits} unit(s) currently available`,
       );
@@ -84,7 +89,6 @@ export class AdminService {
       throw new BadRequestException(`This user is already ${role}`);
     }
 
-    // never leave the platform without an admin
     if (user.role === 'ADMIN' && role === 'USER') {
       const admins = await this.prisma.user.count({ where: { role: 'ADMIN' } });
       if (admins <= 1) {
@@ -118,5 +122,34 @@ export class AdminService {
     if (!slot) throw new NotFoundException('Collection window not found');
     await this.prisma.collectionSlot.delete({ where: { id } });
     return { deleted: true, id };
+  }
+
+  /**
+   * Z-27 — remove a review.
+   * Moderation, not deletion of history: the rental keeps its record,
+   * only the rating and comment go.
+   */
+  async deleteReview(id: number) {
+    const review = await this.prisma.review.findUnique({
+      where: { id },
+      include: {
+        author: { select: { id: true, name: true } },
+        equipment: { select: { id: true, title: true } },
+      },
+    });
+    if (!review) throw new NotFoundException('Review not found');
+
+    await this.prisma.review.delete({ where: { id } });
+
+    return {
+      deleted: true,
+      id,
+      was: {
+        rating: review.rating,
+        comment: review.comment,
+        author: review.author.name,
+        equipment: review.equipment.title,
+      },
+    };
   }
 }
