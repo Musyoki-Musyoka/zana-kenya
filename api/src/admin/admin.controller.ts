@@ -75,4 +75,10 @@ export class AdminController {
   deleteSlot(@Param('id', ParseIntPipe) id: number) {
     return this.admin.deleteSlot(id);
   }
+
+  // ---- reviews (Z-27) -----------------------------------------------
+  @Delete('reviews/:id')
+  deleteReview(@Param('id', ParseIntPipe) id: number) {
+    return this.admin.deleteReview(id);
+  }
 }
