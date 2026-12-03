@@ -32,6 +32,28 @@ const ALLOWED_TRANSITIONS: Record<RentalStatus, RentalStatus[]> = {
   CANCELLED: [],
 };
 
+/**
+ * Z-18 — late fee.
+ * A rental is late from the day AFTER it was due. Each late day costs
+ * the daily rate for every unit that was out.
+ */
+export function calculateLateFee(
+  dueDate: Date,
+  returnedAt: Date,
+  ratePerDay: number,
+  units: number,
+): { lateDays: number; fineAmount: number } {
+  const msPerDay = 24 * 60 * 60 * 1000;
+
+  const due = new Date(dueDate);
+  due.setHours(23, 59, 59, 999); // still on time all through the due day
+
+  if (returnedAt <= due) return { lateDays: 0, fineAmount: 0 };
+
+  const lateDays = Math.ceil((returnedAt.getTime() - due.getTime()) / msPerDay);
+  return { lateDays, fineAmount: lateDays * ratePerDay * units };
+}
+
 @Injectable()
 export class RentalsService {
   constructor(private prisma: PrismaService) {}
@@ -174,6 +196,18 @@ export class RentalsService {
     if (next === 'RETURNED') stockDelta = +rental.units;
     if (next === 'CANCELLED' && current === 'APPROVED') stockDelta = +rental.units;
 
+    // Z-18 — if it is coming back, work out what it owes first.
+    const returnedAt = new Date();
+    const { lateDays, fineAmount } =
+      next === 'RETURNED'
+        ? calculateLateFee(
+            rental.dueDate,
+            returnedAt,
+            rental.ratePerDay,
+            rental.units,
+          )
+        : { lateDays: 0, fineAmount: rental.fineAmount };
+
     return this.prisma.$transaction(async (tx) => {
       // Guard: never let stock go below zero.
       if (stockDelta < 0) {
@@ -200,7 +234,9 @@ export class RentalsService {
         data: {
           status: next,
           // stamped the moment it comes back
-          returnDate: next === 'RETURNED' ? new Date() : undefined,
+          returnDate: next === 'RETURNED' ? returnedAt : undefined,
+          // Z-18 — 0 unless it came back late
+          fineAmount: next === 'RETURNED' ? fineAmount : undefined,
         },
         include: {
           equipment: {
@@ -213,7 +249,11 @@ export class RentalsService {
           },
         },
       });
-    });
+    }).then((updated) => ({
+      ...updated,
+      // computed for the client's benefit; the stored truth is fineAmount
+      lateDays,
+    }));
   }
 
   async findAll() {
