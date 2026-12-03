@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #0b3527;
+  --color-ground-deep: #072018;
+  --color-ground-soft: #12503c;
+  --color-gold: #d4af37;
+  --color-gold-soft: #e8cf82;
+  --color-parchment: #f5f1e4;
+  --color-parchment-dim: #cfc9b8;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+html {
+  background-color: var(--color-ground-deep);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, var(--color-ground-soft), transparent),
+    var(--color-ground-deep);
+  color: var(--color-parchment);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
