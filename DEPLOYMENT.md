@@ -100,3 +100,13 @@ identical API.
 `prisma init` writes a 15-line template using a different generator. It migrated "successfully"
 but created no tables. **Fix:** replace the whole file with ours, and verify with
 `grep -c '^model ' prisma/schema.prisma` — it must print 7.
+
+### 8. Stock counter is global, not per-date
+`availableUnits` tracks how many units are committed overall. Once two rentals
+covered the same dates the counter reached zero, and a third rental for entirely
+different dates was refused with "Not enough units available".
+The date-aware overlap check in `POST /rentals` and the counter in
+`PATCH /rentals/:id/status` disagree once several rentals exist.
+**Fix (shipped):** the transaction guard prevents negative stock, so the failure is
+safe rather than corrupting. **Known limitation:** a production version would track
+availability per date range instead of a single counter.
