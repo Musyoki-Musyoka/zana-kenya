@@ -29,10 +29,14 @@ export default function Catalog() {
       setShortlistIds([]);
       return;
     }
-    api('/shortlist', { auth: true })
+    api('/shortlist/me', { auth: true })
       .then((result) => {
         const entries = Array.isArray(result) ? result : result?.data ?? [];
-        setShortlistIds(entries.map((entry) => String(entry.equipment?.id ?? entry.equipmentId ?? entry.id)));
+        setShortlistIds(
+          entries.map((entry) =>
+            String(entry.equipment?.id ?? entry.equipmentId ?? entry.id),
+          ),
+        );
       })
       .catch(() => {});
   }, [user]);
@@ -42,12 +46,14 @@ export default function Catalog() {
       navigate('/login');
       return;
     }
-    await api(`/shortlist/${item.id}`, { method: 'POST', auth: true });
-    setShortlistIds((current) =>
-      current.includes(String(item.id))
-        ? current.filter((id) => id !== String(item.id))
-        : [...current, String(item.id)],
-    );
+    const isSaved = shortlistIds.includes(String(item.id));
+    if (isSaved) {
+      await api(`/shortlist/${item.id}`, { method: 'DELETE', auth: true });
+      setShortlistIds((current) => current.filter((id) => id !== String(item.id)));
+    } else {
+      await api(`/shortlist/${item.id}`, { method: 'POST', auth: true });
+      setShortlistIds((current) => [...current, String(item.id)]);
+    }
   }
 
   useEffect(() => {
@@ -83,13 +89,15 @@ export default function Catalog() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <section className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-ground-soft">
-        <img
-          src="/crane.jpg"
-          alt="Construction crane at a building site"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+      <section className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-ground-soft via-ground-soft to-ground-deep">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 opacity-40"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 20% 20%, rgba(212,175,55,0.22), transparent 45%), radial-gradient(circle at 80% 70%, rgba(212,175,55,0.12), transparent 50%)',
+          }}
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ground-deep via-ground-deep/80 to-ground-deep/20" />
         <div className="max-w-2xl px-6 py-14 sm:px-10 sm:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft">
             Zana za ujenzi, pamoja
@@ -98,7 +106,8 @@ export default function Catalog() {
             The right equipment for every build
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-parchment-dim sm:text-base">
-            Find construction equipment for hire from owners across Kenya.
+            Find construction equipment for hire from owners across Kenya — from
+            a spirit level to an excavator.
           </p>
           <a
             href="#equipment-list"
@@ -194,7 +203,7 @@ export default function Catalog() {
               key={item.id}
               item={item}
               shortlisted={shortlistIds.includes(String(item.id))}
-              onShortlistToggle={toggleShortlist}
+              onShortlistToggle={user ? toggleShortlist : undefined}
             />
           ))}
         </div>

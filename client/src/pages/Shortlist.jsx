@@ -13,14 +13,14 @@ export default function Shortlist() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    api('/shortlist', { auth: true })
+    api('/shortlist/me', { auth: true })
       .then((result) => setItems(shortlistEquipment(result)))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
 
   async function removeFromShortlist(item) {
-    await api(`/shortlist/${item.id}`, { method: 'POST', auth: true });
+    await api(`/shortlist/${item.id}`, { method: 'DELETE', auth: true });
     setItems((current) => current.filter((saved) => String(saved.id) !== String(item.id)));
   }
 
