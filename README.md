@@ -1,8 +1,10 @@
 # Zana
 
 **Construction equipment, shared.** A marketplace where contractors and equipment owners in
-Kenya list, find and rent construction equipment — from a spirit level to an excavator — with
+Kenya list, find and rent construction equipment — from a spirit level to an excavator - with
 tracked rentals, booked collection windows and a trust layer.
+
+![Zana Landing Page](client/public/dash.png)
 
 Built for **SDG 9 — Industry, Innovation and Infrastructure**: small contractors can rent the
 machinery they could never afford to buy.
@@ -16,12 +18,14 @@ machinery they could never afford to buy.
 - **Browse and search** equipment by keyword, category, county and maximum daily rate
 - **Shortlist** items you want to come back to
 - **Rent** by date range, with the total cost computed on the server
+![Zana Landing Page](client/public/detailed_item.png)
+
 - **Track** a rental through its lifecycle: requested → approved → out for delivery → delivered → returned
 - **Automatic late fees** calculated from the due date
 - **Book a collection window**, with double-booking prevented server-side
 - **Reviews**: renters rate equipment after returning it, building a trust signal
 - **Admin desk**: approve listings, approve rentals, advance delivery status
-
+![Zana Landing Page](client/public/Admin.png)
 ## Tech stack
 
 | Layer | Technology |
@@ -153,7 +157,7 @@ can show "3 of 4 available" changing live.
 | Member | Role |
 |---|---|
 | Anthony Musyoka | Team Lead, Backend Lead |
-| Member 2 | Frontend Lead |
+| Anne Mutahi | Frontend Lead |
 | Member 3 | Calendar and admin UI |
 | Member 4 | Data and assets |
 | Member 5 | QA and deployment |
