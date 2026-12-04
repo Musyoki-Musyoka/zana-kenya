@@ -7,9 +7,16 @@ tracked rentals, booked collection windows and a trust layer.
 Built for **SDG 9 — Industry, Innovation and Infrastructure**: small contractors can rent the
 machinery they could never afford to buy.
 
-> Live URLs go here before submission:
-> - Frontend: _pending_
-> - API: _pending_
+## Live
+
+| | URL |
+|---|---|
+| **API** | https://zana-api-v90r.onrender.com |
+| **Frontend** | _pending Vercel deploy_ |
+
+> The API runs on Render's free tier and sleeps after 15 minutes of inactivity.
+> The first request afterwards takes 30–60 seconds; every request after that is
+> instant. See [DEPLOYMENT.md](DEPLOYMENT.md) section 5.
 
 ## Features
 
@@ -19,7 +26,7 @@ machinery they could never afford to buy.
 - **Track** a rental through its lifecycle: requested → approved → out for delivery → delivered → returned
 - **Automatic late fees** calculated from the due date
 - **Book a collection window**, with double-booking prevented server-side
-- **Reviews**: renters rate equipment after returning it, building a trust signal
+- **Reviews**: renters rate equipment from the detail page, but only after returning it — enforced server-side, once per rental
 - **Admin desk**: approve listings, approve rentals, advance delivery status
 
 ## Tech stack
@@ -67,6 +74,18 @@ zana-kenya/
 └── README.md
 ```
 
+## Known limitations
+
+Documented rather than hidden — see [DEPLOYMENT.md](DEPLOYMENT.md) section 8.
+
+- **Free-tier sleeping.** The Render service sleeps after 15 minutes idle; the
+  first request afterwards is slow.
+- **`availableUnits` is denormalised.** Per-date availability is computed from
+  overlapping rentals, but the stored counter can drift and is not the source
+  of truth.
+- **Guard order in `PATCH /rentals/:id/status`.** Some invalid transitions
+  return `409` where `400` would be more accurate.
+
 ## Getting started
 
 See **[CONTRIBUTING.md](CONTRIBUTING.md)** for full setup including the Postgres role creation
@@ -112,8 +131,17 @@ Base URL: `http://localhost:3000`
 | GET | `/rentals` | ADMIN | All rentals |
 | PATCH | `/rentals/:id/status` | ADMIN | Advances status, applies `fineAmount` |
 | POST | `/slots` | JWT | 409 on overlap |
+| GET | `/slots/me` | JWT | Your booked collection windows |
+| GET | `/shortlist/me` | JWT | Saved items with `avgRating`, `reviewCount` |
+| POST | `/shortlist/:equipmentId` | JWT | 201, or 409 if already saved |
+| DELETE | `/shortlist/:equipmentId` | JWT | `{ removed: true, equipmentId }`; 404 if not saved |
 | GET | `/admin/equipment` | ADMIN | All listings including `PENDING` |
 | PATCH | `/admin/equipment/:id` | ADMIN | Approve / reject |
+| PATCH | `/admin/equipment/:id/details` | ADMIN | Correct title, rate, county, units |
+| GET | `/admin/users` | ADMIN | All users, password hashes excluded |
+| PATCH | `/admin/users/:id/role` | ADMIN | Promote / demote; blocks removing the last admin |
+| GET | `/admin/slots` | ADMIN | Every collection window |
+| DELETE | `/admin/slots/:id` | ADMIN | Remove a window |
 | DELETE | `/admin/reviews/:id` | ADMIN | Removes a review |
 
 **Roles:** `USER`, `ADMIN`
@@ -139,6 +167,24 @@ creation. `equipmentId` stays as a live pointer for joining.
 `totalUnits` is what the owner owns; `availableUnits` is what is free right now. Approving a
 rental decrements it, returning restores it, both inside a transaction. That is why the catalog
 can show "3 of 4 available" changing live.
+
+## Tests
+
+```bash
+cd api
+npm test          # unit — 15 tests
+npm run test:e2e  # e2e  — 16 tests
+```
+
+| Suite | Type | Tests | What it proves |
+|---|---|---|---|
+| `src/rentals/late-fee.spec.ts` | unit | 6 | late fee across the 0 / 7 / 14 day boundaries |
+| `src/rentals/rental-pricing.spec.ts` | unit | 9 | day counting, partial days round up, inverted ranges, cost maths |
+| `test/moderation.e2e-spec.ts` | e2e | 7 | `PENDING` and `REJECTED` listings stay out of the public catalog; admin sees them; 401/403 |
+| `test/reviews.e2e-spec.ts` | e2e | 9 | a review is only possible from your own `RETURNED` rental; duplicate, wrong listing and out-of-range ratings all refused |
+
+**31 tests.** The e2e suites boot the real `AppModule` against a real database,
+so guards, pipes and Prisma are all exercised — nothing is mocked.
 
 ## Demo credentials
 
