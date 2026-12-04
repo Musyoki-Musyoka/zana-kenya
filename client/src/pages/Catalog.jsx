@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import EquipmentCard from '../components/EquipmentCard.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 const COUNTIES = [
   'Nairobi', 'Kiambu', 'Machakos', 'Kajiado', 'Nakuru', 'Mombasa', 'Kisumu', 'Uasin Gishu',
 ];
 
 export default function Catalog() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [items, setItems] = useState([]);
   const [meta, setMeta] = useState(null);
   const [categories, setCategories] = useState([]);
@@ -18,6 +22,39 @@ export default function Catalog() {
   const [county, setCounty] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
   const [page, setPage] = useState(1);
+  const [shortlistIds, setShortlistIds] = useState([]);
+
+  useEffect(() => {
+    if (!user) {
+      setShortlistIds([]);
+      return;
+    }
+    api('/shortlist/me', { auth: true })
+      .then((result) => {
+        const entries = Array.isArray(result) ? result : result?.data ?? [];
+        setShortlistIds(
+          entries.map((entry) =>
+            String(entry.equipment?.id ?? entry.equipmentId ?? entry.id),
+          ),
+        );
+      })
+      .catch(() => {});
+  }, [user]);
+
+  async function toggleShortlist(item) {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+    const isSaved = shortlistIds.includes(String(item.id));
+    if (isSaved) {
+      await api(`/shortlist/${item.id}`, { method: 'DELETE', auth: true });
+      setShortlistIds((current) => current.filter((id) => id !== String(item.id)));
+    } else {
+      await api(`/shortlist/${item.id}`, { method: 'POST', auth: true });
+      setShortlistIds((current) => [...current, String(item.id)]);
+    }
+  }
 
   useEffect(() => {
     api('/categories').then(setCategories).catch(() => {});
@@ -52,12 +89,36 @@ export default function Catalog() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-4xl text-parchment">Equipment</h1>
-          <p className="mt-1 text-parchment-dim">
-            Zana za ujenzi, pamoja — construction equipment, shared.
+      <section className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-ground-soft">
+        <img
+          src="/crane.jpg"
+          alt="Construction crane at a building site"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ground-deep via-ground-deep/80 to-ground-deep/20" />
+        <div className="max-w-2xl px-6 py-14 sm:px-10 sm:py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft">
+            Zana za ujenzi, pamoja
           </p>
+          <h1 className="mt-4 text-4xl leading-tight text-parchment sm:text-5xl">
+            The right equipment for every build
+          </h1>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-parchment-dim sm:text-base">
+            Find construction equipment for hire from owners across Kenya — from
+            a spirit level to an excavator.
+          </p>
+          <a
+            href="#equipment-list"
+            className="mt-7 inline-flex rounded-lg bg-gold px-5 py-3 text-sm font-semibold text-ground-deep transition hover:bg-gold-soft"
+          >
+            Explore equipment
+          </a>
+        </div>
+      </section>
+
+      <div id="equipment-list" className="mt-10 flex flex-wrap items-end justify-between gap-4 scroll-mt-24">
+        <div>
+          <h2 className="text-3xl text-parchment">Equipment</h2>
         </div>
         {meta && (
           <p className="text-sm text-parchment-dim">
@@ -136,7 +197,12 @@ export default function Catalog() {
       ) : (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <EquipmentCard key={item.id} item={item} />
+            <EquipmentCard
+              key={item.id}
+              item={item}
+              shortlisted={shortlistIds.includes(String(item.id))}
+              onShortlistToggle={user ? toggleShortlist : undefined}
+            />
           ))}
         </div>
       )}

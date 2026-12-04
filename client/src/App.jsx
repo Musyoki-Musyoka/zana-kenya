@@ -4,6 +4,7 @@ import Catalog from './pages/Catalog.jsx';
 import EquipmentDetail from './pages/EquipmentDetail.jsx';
 import Login from './pages/Login.jsx';
 import MyRentals from './pages/MyRentals.jsx';
+import Shortlist from './pages/Shortlist.jsx';
 import Admin from './pages/Admin.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 
@@ -33,6 +34,14 @@ export default function App() {
             element={
               <Private>
                 <MyRentals />
+              </Private>
+            }
+          />
+          <Route
+            path="/shortlist"
+            element={
+              <Private>
+                <Shortlist />
               </Private>
             }
           />

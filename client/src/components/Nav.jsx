@@ -31,6 +31,11 @@ export default function Nav() {
               My rentals
             </NavLink>
           )}
+          {user && (
+            <NavLink to="/shortlist" className={link}>
+              Shortlist
+            </NavLink>
+          )}
           {user?.role === 'ADMIN' && (
             <NavLink to="/admin" className={link}>
               Admin
