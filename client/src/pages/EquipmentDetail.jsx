@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import ReviewForm from '../components/ReviewForm.jsx';
 
 function addDays(iso, n) {
   const d = new Date(iso);
@@ -36,13 +37,12 @@ function AvailabilityStrip({ ranges }) {
       <p className="mb-2 text-xs uppercase tracking-wide text-parchment-dim">
         Next 28 days
       </p>
-      <div className="grid grid-cols-7 gap-1 sm:grid-cols-[repeat(14,minmax(0,1fr))]">
+      <div className="grid grid-cols-14 gap-1">
         {days.map((d) => (
           <div
             key={d.date}
             title={d.booked ? `${d.date} — booked` : `${d.date} — free`}
-            aria-label={`${d.date}, ${d.booked ? 'booked' : 'free'}`}
-            className={`grid h-8 place-items-center rounded text-xs ${
+            className={`grid h-7 place-items-center rounded text-[10px] ${
               d.booked
                 ? 'bg-rose-400/25 text-rose-200'
                 : 'bg-emerald-400/10 text-emerald-200/70'
@@ -71,11 +71,6 @@ export default function EquipmentDetail() {
 
   const [item, setItem] = useState(null);
   const [reviews, setReviews] = useState([]);
-  const [myRentals, setMyRentals] = useState([]);
-  const [reviewRating, setReviewRating] = useState(5);
-  const [reviewComment, setReviewComment] = useState('');
-  const [reviewing, setReviewing] = useState(false);
-  const [reviewError, setReviewError] = useState('');
   const [ranges, setRanges] = useState([]);
   const [error, setError] = useState('');
 
@@ -92,50 +87,6 @@ export default function EquipmentDetail() {
     api(`/equipment/${id}/reviews`).then(setReviews).catch(() => {});
     api(`/equipment/${id}/booked-dates`).then(setRanges).catch(() => {});
   }, [id]);
-
-  useEffect(() => {
-    if (!user) {
-      setMyRentals([]);
-      return;
-    }
-    api('/rentals/me', { auth: true }).then(setMyRentals).catch(() => {});
-  }, [user]);
-
-  const reviewableRental = myRentals.find(
-    (rental) =>
-      String(rental.equipmentId) === String(id) &&
-      rental.status === 'RETURNED' &&
-      !rental.review,
-  );
-
-  async function submitReview(e) {
-    e.preventDefault();
-    if (!reviewableRental) return;
-    setReviewing(true);
-    setReviewError('');
-    try {
-      const review = await api(`/equipment/${id}/reviews`, {
-        method: 'POST',
-        auth: true,
-        body: {
-          rentalId: reviewableRental.id,
-          rating: Number(reviewRating),
-          comment: reviewComment.trim() || undefined,
-        },
-      });
-      setReviews((current) => [review, ...current]);
-      setMyRentals((current) =>
-        current.map((rental) =>
-          rental.id === reviewableRental.id ? { ...rental, review: { id: review.id } } : rental,
-        ),
-      );
-      setReviewComment('');
-    } catch (err) {
-      setReviewError(err.message);
-    } finally {
-      setReviewing(false);
-    }
-  }
 
   const days = Math.max(
     1,
@@ -229,6 +180,15 @@ export default function EquipmentDetail() {
                 ({reviews.length})
               </span>
             </h2>
+
+            <ReviewForm
+              equipmentId={Number(id)}
+              onPosted={(review) => {
+                setReviews((prev) => [review, ...prev]);
+                api(`/equipment/${id}`).then(setItem).catch(() => {});
+              }}
+            />
+
             {reviews.length === 0 ? (
               <p className="mt-3 text-sm text-parchment-dim">
                 No reviews yet. They can only be left after a completed rental.
@@ -255,46 +215,6 @@ export default function EquipmentDetail() {
                   </li>
                 ))}
               </ul>
-            )}
-
-            {reviewableRental && (
-              <form
-                onSubmit={submitReview}
-                className="mt-5 space-y-3 rounded-xl border border-white/10 bg-white/5 p-4"
-              >
-                <h3 className="font-display text-lg text-parchment">Review your rental</h3>
-                <label className="block text-sm text-parchment-dim">
-                  Rating
-                  <select
-                    value={reviewRating}
-                    onChange={(e) => setReviewRating(Number(e.target.value))}
-                    className="mt-1 block rounded-lg border border-white/15 bg-ground-soft px-3 py-2 text-parchment"
-                  >
-                    {[5, 4, 3, 2, 1].map((rating) => (
-                      <option key={rating} value={rating}>{rating} stars</option>
-                    ))}
-                  </select>
-                </label>
-                <label className="block text-sm text-parchment-dim">
-                  Comment (optional)
-                  <textarea
-                    value={reviewComment}
-                    onChange={(e) => setReviewComment(e.target.value)}
-                    rows={3}
-                    className="mt-1 w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-parchment outline-none focus:border-gold/60"
-                  />
-                </label>
-                {reviewError && (
-                  <p className="text-sm text-rose-300">{reviewError}</p>
-                )}
-                <button
-                  type="submit"
-                  disabled={reviewing}
-                  className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-ground-deep hover:bg-gold-soft disabled:opacity-50"
-                >
-                  {reviewing ? 'Submitting…' : 'Submit review'}
-                </button>
-              </form>
             )}
           </div>
         </div>

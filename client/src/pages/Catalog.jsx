@@ -89,15 +89,13 @@ export default function Catalog() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <section className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-ground-soft via-ground-soft to-ground-deep">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 opacity-40"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 20% 20%, rgba(212,175,55,0.22), transparent 45%), radial-gradient(circle at 80% 70%, rgba(212,175,55,0.12), transparent 50%)',
-          }}
+      <section className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-ground-soft">
+        <img
+          src="/crane.jpg"
+          alt="Construction crane at a building site"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ground-deep via-ground-deep/80 to-ground-deep/20" />
         <div className="max-w-2xl px-6 py-14 sm:px-10 sm:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft">
             Zana za ujenzi, pamoja

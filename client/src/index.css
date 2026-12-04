@@ -1,301 +1,31 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
-  /* Dark surfaces (hero, testimonials, footer) */
-  --color-ink: #040b06;
-  --color-ink-soft: #0c1a11;
-  --color-ink-line: #1d3324;
-
-  /* Accent */
-  --color-lime: #4dff4d;
-  --color-lime-deep: #2fd62f;
-  --color-lime-glow: #b9ffb9;
-
-  /* Light surfaces (category, products, offers) */
-  --color-mist: #f4f5fa;
-  --color-card: #ffffff;
-  --color-slate: #5b6470;
-  --color-line: #e4e7ee;
-
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  --radius-card: 0.75rem;
-
-  /* Legacy aliases: your existing components use these names
-     (bg-ground, text-gold, text-parchment...), so they now resolve
-     to the new palette instead of becoming unstyled. */
-  --color-ground: #040b06;
-  --color-ground-deep: #040b06;
-  --color-ground-soft: #0c1a11;
-  --color-gold: #4dff4d;
-  --color-gold-soft: #b9ffb9;
-  --color-parchment: #ffffff;
-  --color-parchment-dim: #b6c2ba;
+  --color-ground: #0b3527;
+  --color-ground-deep: #072018;
+  --color-ground-soft: #12503c;
+  --color-gold: #d4af37;
+  --color-gold-soft: #e8cf82;
+  --color-parchment: #f5f1e4;
+  --color-parchment-dim: #cfc9b8;
+  --font-display: Georgia, "Times New Roman", serif;
 }
 
 html {
-  background-color: var(--color-ink);
-  scroll-behavior: smooth;
+  background-color: var(--color-ground-deep);
 }
 
 body {
   margin: 0;
   background:
-    radial-gradient(1000px 500px at 70% -5%, rgb(47 214 47 / 0.22), transparent 70%),
-    var(--color-ink);
-  color: #ffffff;
-  font-family: var(--font-sans);
+    radial-gradient(1200px 600px at 50% -10%, var(--color-ground-soft), transparent),
+    var(--color-ground-deep);
+  color: var(--color-parchment);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
+h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-lime-deep);
-  outline-offset: 3px;
-}
-
-@layer components {
-  /* ---------- Navbar: floating dark pill ---------- */
-  .navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    margin: 1rem auto 0;
-    max-width: 72rem;
-    padding: 0.6rem 0.75rem 0.6rem 1.25rem;
-    border: 1px solid var(--color-ink-line);
-    border-radius: 999px;
-    background: rgb(12 26 17 / 0.7);
-    backdrop-filter: blur(10px);
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-  .navbar a:hover { color: var(--color-lime); }
-
-  /* ---------- Buttons ---------- */
-  .btn-lime,
-  .btn-dark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    padding: 0.6rem 1.25rem;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.875rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-  }
-  .btn-lime {
-    background: var(--color-lime);
-    color: var(--color-ink);
-    border: 1px solid var(--color-lime);
-  }
-  .btn-lime:hover {
-    background: var(--color-lime-deep);
-    box-shadow: 0 0 24px rgb(77 255 77 / 0.35);
-  }
-  .btn-dark {
-    background: var(--color-ink-soft);
-    color: #fff;
-    border: 1px solid var(--color-ink-line);
-  }
-  .btn-dark:hover { border-color: var(--color-lime); color: var(--color-lime); }
-  .btn-lime:active, .btn-dark:active { transform: translateY(1px); }
-
-  /* ---------- Hero: dark with faint green grid ---------- */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    color: #fff;
-    background-color: var(--color-ink);
-    background-image:
-      radial-gradient(900px 500px at 70% 55%, rgb(47 214 47 / 0.28), transparent 70%),
-      linear-gradient(rgb(77 255 77 / 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(77 255 77 / 0.06) 1px, transparent 1px);
-    background-size: auto, 48px 48px, 48px 48px;
-  }
-  .hero-title {
-    font-size: clamp(2.75rem, 7vw, 5rem);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: -0.02em;
-  }
-  .hero-price {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    font-weight: 700;
-    color: #fff;
-  }
-  .hero-price s {
-    margin-left: 0.5rem;
-    font-size: 0.6em;
-    font-weight: 500;
-    color: var(--color-slate);
-  }
-
-  /* Scrolling strip of small product chips under the hero */
-  .ticker-chip {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.55rem 1.4rem 0.55rem 0.7rem;
-    border-radius: 999px;
-    background: var(--color-ink-soft);
-    border: 1px solid var(--color-ink-line);
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .ticker-chip small { display: block; color: var(--color-slate); font-weight: 500; }
-
-  /* ---------- Light sections ---------- */
-  .section { padding: 4.5rem 1.5rem; }
-  .section-light {
-    color: var(--color-ink);
-    background-color: var(--color-mist);
-    background-image: linear-gradient(
-      115deg,
-      transparent 55%,
-      rgb(77 255 77 / 0.35) 85%,
-      transparent 100%
-    );
-    background-size: 100% 260px;
-    background-repeat: no-repeat;
-  }
-  .section-dark {
-    background: var(--color-ink);
-    color: #fff;
-  }
-
-  /* Section headings fade from ink to grey, like the template */
-  .section-title {
-    text-align: center;
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 800;
-    text-transform: uppercase;
-    background: linear-gradient(90deg, var(--color-ink) 35%, #9aa1ab 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .section-dark .section-title {
-    background: linear-gradient(90deg, #fff 40%, var(--color-lime) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-
-  /* ---------- Category circles ---------- */
-  .category {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    text-align: center;
-    font-weight: 600;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-  }
-  .category-circle {
-    display: grid;
-    place-items: center;
-    width: 10rem;
-    height: 10rem;
-    border-radius: 50%;
-    background: var(--color-card);
-    border: 1px solid var(--color-line);
-    overflow: hidden;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .category-circle img { width: 70%; height: 70%; object-fit: contain; }
-  .category:hover .category-circle {
-    border-color: var(--color-lime-deep);
-    box-shadow: 0 0 0 4px rgb(77 255 77 / 0.2);
-  }
-  .category small { color: var(--color-slate); font-weight: 400; text-transform: none; }
-
-  /* ---------- Product cards ---------- */
-  .product-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 0.75rem;
-    border-radius: var(--radius-card);
-    background: var(--color-card);
-    border: 1px solid var(--color-line);
-    text-align: center;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .product-card:hover {
-    border-color: var(--color-lime-deep);
-    box-shadow: 0 8px 24px rgb(4 11 6 / 0.08);
-  }
-  .product-card .thumb {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1 / 0.8;
-    border-radius: 0.5rem;
-    background: var(--color-mist);
-    overflow: hidden;
-  }
-  .product-card .thumb img { width: 80%; height: 80%; object-fit: contain; }
-  .product-card h3 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; line-height: 1.2; }
-  .product-card .price { color: var(--color-slate); font-size: 0.8rem; }
-
-  /* ---------- Offer cards (wide, with lime price) ---------- */
-  .offer-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.5rem;
-    border-radius: var(--radius-card);
-    background: var(--color-card);
-    border: 1px solid var(--color-line);
-  }
-  .offer-price {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--color-lime-deep);
-  }
-  .offer-price s { margin-left: 0.4rem; font-size: 0.6em; color: var(--color-line); font-weight: 500; }
-
-  /* ---------- Testimonials (dark cards) ---------- */
-  .testimonial {
-    padding: 1.5rem;
-    border-radius: var(--radius-card);
-    background: var(--color-ink-soft);
-    border: 1px solid var(--color-ink-line);
-    color: #d3dbd5;
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-  .testimonial .stars { color: var(--color-lime); letter-spacing: 0.15em; }
-
-  /* ---------- Footer ---------- */
-  .footer {
-    background: var(--color-ink);
-    color: #b6c2ba;
-    padding: 3.5rem 1.5rem 1.5rem;
-    font-size: 0.9rem;
-  }
-  .footer h4 { color: #fff; font-size: 1rem; margin-bottom: 0.75rem; }
-  .footer a:hover { color: var(--color-lime); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  letter-spacing: -0.01em;
 }

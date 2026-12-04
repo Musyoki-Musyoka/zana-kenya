@@ -16,3 +16,4 @@ npm-debug.log*
 # tests
 /coverage
 /generated/prisma
+*.tsbuildinfo
