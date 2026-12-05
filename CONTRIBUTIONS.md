@@ -54,16 +54,23 @@ Be specific: name the files, the endpoints, the pages, and link the PRs.
 
 ---
 
-## TODO: MEMBER_4_NAME — Data and Assets
+## Jonah — Availability calendar and seed data
 
 **Built**
 
-- TODO: describe the seed data, images and screenshots, with file paths
+- `client/src/pages/EquipmentDetail.jsx` — the monthly availability calendar:
+  Monday-first grid, month navigation, booked dates struck through and
+  unclickable, and a guard that refuses a date range crossing an existing
+  booking. Wired to `GET /equipment/:id/booked-dates`.
+- `api/prisma/seed-reviews.ts` — creates 6 listings, walks 20 rentals to
+  `RETURNED` and attaches a review to each, using upserts so it is safe to
+  re-run. Gives the deployed app real star ratings.
+- `api/test/zana.e2e-spec.ts` — 4 e2e tests over auth, admin access and the
+  rental lifecycle.
 
-**Pull requests**
+**Pull requests:** #78
 
-- TODO: link your merged PRs
-
+Your edit kwa  contributions.md file...
 ---
 
 ## TODO: MEMBER_5_NAME — QA and Deployment
