@@ -30,15 +30,21 @@ Be specific: name the files, the endpoints, the pages, and link the PRs.
 
 ---
 
-## TODO: MEMBER_2_NAME — Frontend Lead
+## Anne Mutahi — Frontend Lead
 
 **Built**
 
-- TODO: name every page and component you built, with file paths
+- Built the shared frontend foundation and visual theme, including global styles, mobile-responsive layouts, typography, colors and component styling — `client/src/index.css`
+- Built the catalog hero and shortlist page — `client/src/pages/Catalog.jsx`, `client/src/pages/Shortlist.jsx`
+- Added the equipment card heart toggle for saving and removing equipment — `client/src/components/EquipmentCard.jsx`
+- Added the `/shortlist` route and navigation link — `client/src/App.jsx`, `client/src/components/Nav.jsx`
+- Added my team profile — `docs/team/anne.md`
+- Added website screenshots and their README documentation — `README.md`, `client/public/Admin.png`, `client/public/dash.png`, `client/public/detailed_item.png`
 
 **Pull requests**
 
-- TODO: link your merged PRs
+- [#75](https://github.com/Musyoki-Musyoka/zana-kenya/pull/75)
+
 
 ---
 
