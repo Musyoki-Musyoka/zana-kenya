@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import ReviewForm from '../components/ReviewForm.jsx';
 
 // Parse YYYY-MM-DD as a local date to avoid UTC timezone shifts.
 function parseLocalDate(value) {
@@ -504,6 +505,13 @@ export default function EquipmentDetail() {
                 ({reviews.length})
               </span>
             </h2>
+            <ReviewForm
+              equipmentId={Number(id)}
+              onPosted={(review) => {
+                setReviews((prev) => [review, ...prev]);
+                api(`/equipment/${id}`).then(setItem).catch(() => {});
+              }}
+            />
 
             {reviews.length === 0 ? (
               <p className="mt-3 text-sm text-parchment-dim">
