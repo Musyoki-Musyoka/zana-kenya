@@ -242,6 +242,16 @@ foreign-key order (reviews → slots → rentals → equipment).
 almost always mean the *setup* is broken; genuinely broken code tends to fail in
 varied ways. Read the assertion line — `makeRental:80` is inside a helper, which
 says the behaviour under test was never reached.
+Problem 11 — Repository missing from Vercel's import list
+
+Symptom: The "zana-kenya" repository was not appearing in Vercel's Import Git Repository list, even though I was already a collaborator on the GitHub repository.
+
+Diagnosis: Vercel's GitHub App did not have the necessary repository access permissions. Being a GitHub collaborator alone did not guarantee that Vercel could access the repository.
+
+Fix: I opened Vercel's Import Git Repository page, selected Adjust GitHub App Permissions, and was redirected to GitHub. Under Repository Access, I selected Only select repositories, selected "zana-kenya", and saved the permissions. I then returned to Vercel and refreshed the repository list.
+
+Lesson: GitHub repository collaboration permissions and Vercel GitHub App permissions are separate. Always ensure that the Vercel GitHub App has access to the repository before attempting deployment.
+
 
 ---
 
@@ -283,6 +293,7 @@ says the behaviour under test was never reached.
    Nest application successfully started
    ==> Your service is live
    ```
+   
 
 5. Verify:
 
@@ -357,6 +368,13 @@ bcrypt → JWT.
    be saved.
 
 ---
+Deployment challenge: Configuring environment variables in Vercel
+
+During deployment, I initially found the environment variable configuration confusing, particularly when setting the variable key and value and selecting the appropriate deployment environments.
+
+Solution: I opened the Vercel project configuration, located Environment Variables, entered the required key ("VITE_API_URL") and the backend API URL as its value, selected the appropriate deployment environments, and redeployed the application.
+
+Lesson: Environment variables must be configured correctly in the hosting platform. Frontend applications using Vite require the appropriate "VITE_" prefix for client-side environment variables.
 
 ## 5. Free-tier behaviour
 
@@ -391,7 +409,7 @@ deliberate free-tier limitation, not a defect.
 | | URL |
 |---|---|
 | API | https://zana-api-v90r.onrender.com |
-| Client | _(filled in after the Vercel deploy)_ |
+| Client | https://zana-kenya.vercel.app |
 | Repository | https://github.com/Musyoki-Musyoka/zana-kenya |
 
 Test accounts (seeded):
