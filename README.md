@@ -14,7 +14,7 @@ machinery they could never afford to buy.
 | | URL |
 |---|---|
 | **API** | https://zana-api-v90r.onrender.com |
-| **Frontend** | _pending Vercel deploy_ |
+| **Frontend** | https://zana-kenya-black.vercel.app |
 
 > The API runs on Render's free tier and sleeps after 15 minutes of inactivity.
 > The first request afterwards takes 30–60 seconds; every request after that is
@@ -33,6 +33,12 @@ machinery they could never afford to buy.
 - **Reviews**: renters rate equipment from the detail page, but only after returning it — enforced server-side, once per rental
 - **Admin desk**: approve listings, approve rentals, advance delivery status
 ![Zana Landing Page](client/public/Admin.png)
+## Screenshots
+
+Captured from the live deployment at https://zana-kenya-black.vercel.app
+
+_Screenshots are in `docs/screenshots/`._
+
 ## Tech stack
 
 | Layer | Technology |
