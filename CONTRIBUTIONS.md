@@ -54,15 +54,17 @@ Be specific: name the files, the endpoints, the pages, and link the PRs.
 
 ---
 
-## TODO: MEMBER_4_NAME — Data and Assets
+## Vincent kipkosgei — Data and Assets
 
 **Built**
 
-- TODO: describe the seed data, images and screenshots, with file paths
+- `api/prisma/seed-equipment.ts` — 40 listings across 6 categories with real descriptions, prices and Kenyan counties, using upserts keyed on `(title, county)` so it is safe to re-run.
+- Sourced and added 40 matching images to `client/public/equipment/**`
+- Captured and added 6 screenshots to `docs/screenshots/**` — catalogue, detail, availability calendar, my-rentals, admin, and mobile — from the live deployed app.
 
 **Pull requests**
 
-- TODO: link your merged PRs
+- PR #69
 
 ---
 
