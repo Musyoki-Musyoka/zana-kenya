@@ -409,8 +409,12 @@ deliberate free-tier limitation, not a defect.
 | | URL |
 |---|---|
 | API | https://zana-api-v90r.onrender.com |
-| Client | https://zana-kenya.vercel.app |
+| Client | https://zana-kenya-black.vercel.app |
+| Client (legacy) | https://zana-kenya.vercel.app |
 | Repository | https://github.com/Musyoki-Musyoka/zana-kenya |
+
+The **legacy** deployment points at an older fork and can lag behind `main`.
+`zana-kenya-black` is the one to use: it builds from `main` on every push.
 
 Test accounts (seeded):
 

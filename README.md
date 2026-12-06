@@ -1,8 +1,9 @@
 # Zana
 
 **Construction equipment, shared.** A marketplace where contractors and equipment owners in
-Kenya list, find and rent construction equipment — from a spirit level to an excavator — with
+Kenya list, find and rent construction equipment — from a spirit level to an excavator - with
 tracked rentals, booked collection windows and a trust layer.
+
 
 Built for **SDG 9 — Industry, Innovation and Infrastructure**: small contractors can rent the
 machinery they could never afford to buy.
@@ -12,7 +13,7 @@ machinery they could never afford to buy.
 | | URL |
 |---|---|
 | **API** | https://zana-api-v90r.onrender.com |
-| **Frontend** | _pending Vercel deploy_ |
+| **Frontend** | https://zana-kenya-black.vercel.app |
 
 > The API runs on Render's free tier and sleeps after 15 minutes of inactivity.
 > The first request afterwards takes 30–60 seconds; every request after that is
@@ -23,11 +24,22 @@ machinery they could never afford to buy.
 - **Browse and search** equipment by keyword, category, county and maximum daily rate
 - **Shortlist** items you want to come back to
 - **Rent** by date range, with the total cost computed on the server
+
 - **Track** a rental through its lifecycle: requested → approved → out for delivery → delivered → returned
 - **Automatic late fees** calculated from the due date
 - **Book a collection window**, with double-booking prevented server-side
 - **Reviews**: renters rate equipment from the detail page, but only after returning it — enforced server-side, once per rental
 - **Admin desk**: approve listings, approve rentals, advance delivery status
+## Screenshots
+
+Captured from the live deployment at https://zana-kenya-black.vercel.app
+
+![The catalogue](client/public/dash.png)
+
+![An equipment detail page with the availability calendar](client/public/detailed_item.png)
+
+![The admin desk](client/public/Admin.png)
+
 
 ## Tech stack
 
@@ -200,10 +212,10 @@ so guards, pipes and Prisma are all exercised - nothing is mocked.
 | Member | Role |
 |---|---|
 | Anthony Musyoka | Team Lead, Backend Lead |
-| Member 2 | Frontend Lead |
-| Member 3 | Calendar and admin UI |
-| Member 4 | Data and assets |
-| Member 5 | QA and deployment |
+| Anne Mutahi | Frontend Lead |
+| Jonah | Availability calendar, seed data, e2e tests |
+| Vincent Kipkosgei | Data and assets |
+| Amos | Deployment |
 
 See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for what each person built, and
 [DEPLOYMENT.md](DEPLOYMENT.md) for how this is hosted.
