@@ -170,10 +170,10 @@ can show "3 of 4 available" changing live.
 
 ## Tests
 
-```bash
+```
 cd api
-npm test          # unit — 15 tests
-npm run test:e2e  # e2e  — 16 tests
+npm test          # unit - 15 tests
+npm run test:e2e  # e2e  - 20 tests
 ```
 
 | Suite | Type | Tests | What it proves |
@@ -182,9 +182,10 @@ npm run test:e2e  # e2e  — 16 tests
 | `src/rentals/rental-pricing.spec.ts` | unit | 9 | day counting, partial days round up, inverted ranges, cost maths |
 | `test/moderation.e2e-spec.ts` | e2e | 7 | `PENDING` and `REJECTED` listings stay out of the public catalog; admin sees them; 401/403 |
 | `test/reviews.e2e-spec.ts` | e2e | 9 | a review is only possible from your own `RETURNED` rental; duplicate, wrong listing and out-of-range ratings all refused |
+| `test/zana.e2e-spec.ts` | e2e | 4 | authentication, admin-only access and the rental lifecycle |
 
-**31 tests.** The e2e suites boot the real `AppModule` against a real database,
-so guards, pipes and Prisma are all exercised — nothing is mocked.
+**35 tests.** The e2e suites boot the real `AppModule` against a real database,
+so guards, pipes and Prisma are all exercised - nothing is mocked.
 
 ## Demo credentials
 

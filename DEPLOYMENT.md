@@ -406,10 +406,10 @@ Test accounts (seeded):
 
 ## 7. Tests
 
-```bash
+```
 cd api
-npm test          # unit  — 15 tests
-npm run test:e2e  # e2e   — 16 tests
+npm test          # unit - 15 tests
+npm run test:e2e  # e2e  - 20 tests
 ```
 
 | Suite | Type | Tests | Covers |
@@ -418,11 +418,10 @@ npm run test:e2e  # e2e   — 16 tests
 | `rental-pricing.spec.ts` | unit | 9 | day counting, rounding up, inverted ranges, cost maths |
 | `moderation.e2e-spec.ts` | e2e | 7 | `PENDING`/`REJECTED` hidden from the public catalog, admin visibility, 401/403 |
 | `reviews.e2e-spec.ts` | e2e | 9 | review only from your own `RETURNED` rental; duplicate, wrong listing, rating bounds |
+| `zana.e2e-spec.ts` | e2e | 4 | authentication, admin-only access, rental lifecycle |
 
-**31 tests.** The e2e suites boot the real `AppModule` against a real database,
-so they exercise guards, pipes and Prisma — not mocks.
-
----
+**35 tests.** The e2e suites boot the real `AppModule` against a real database,
+so guards, pipes and Prisma are exercised - not mocks.
 
 ## 8. Intentional limitations
 
